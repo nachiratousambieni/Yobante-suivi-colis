@@ -105,7 +105,6 @@ states, TypeScript types for a parcel, a parcel detail page, and component tests
 
 ## 6. AI tools disclosure
 
-[Fill in honestly – example below, adapt it to what you really did.]
 - **Tool used:** Claude (Anthropic).
 - **How I used it:** I first built a basic version myself (one `App.jsx` with a search on the
   parcel reference and a status badge). I then used Claude to improve the visual design with the
