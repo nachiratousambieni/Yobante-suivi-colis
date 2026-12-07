@@ -105,13 +105,26 @@ states, TypeScript types for a parcel, a parcel detail page, and component tests
 
 ## 6. AI tools disclosure
 
-- **Tool used:** Claude (Anthropic).
-- **How I used it:** I first built a basic version myself (one `App.jsx` with a search on the
-  parcel reference and a status badge). I then used Claude to improve the visual design with the
-  YES brand colours, split the code into components, add the status filter and the progress steps,
-  write the unit tests, and draft this README and the React Native / Flutter note.
-- **What I checked myself:** I ran the app locally and tested the search, the status filters,
-  the empty state and the "Reset" button; I checked the mobile view in the browser; I ran
-  `npm test` (7 tests passing). I read the code and the comments, and I can explain how the
-  state, the filtering function and the components work together.
-- **Data:** only fictitious data was used. No personal or company data was shared with the AI tool.
+**How I worked**
+
+1. **Research:** I looked at the Yobante Express website (parcel tracking page) to understand
+   the visual style, the brand colours and the parcel number format (`YES…`).
+2. **Design ideas:** I used **ChatGPT** to explore layout ideas for a tracking screen, and
+   **Figma** to sketch and compare possible designs.
+3. **First version on my own:** I created the React project with Vite and built a first working
+   version myself (one `App.jsx` with three mock parcels, a search on the reference, status
+   badges and an empty state).
+4. **Improvements with Claude (Anthropic):** I then used Claude to improve the visual design
+   with the brand colours, split the code into components, add the status filter and the
+   progress steps, write the unit tests, and draft this README and the React Native / Flutter note.
+
+**What I checked myself**
+
+- Ran the app locally and tested the search, the status filters, the empty state,
+  the "Reset" and clear (×) buttons.
+- Checked the mobile view with the browser developer tools.
+- Ran `npm test` (7 tests passing).
+- Read the code and comments to understand how the state, the filtering function
+  and the components work together.
+
+**Data:** only fictitious data was used. No personal or company data was shared with any AI tool.
