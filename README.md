@@ -114,9 +114,7 @@ states, TypeScript types for a parcel, a parcel detail page, and component tests
 3. **First version on my own:** I created the React project with Vite and built a first working
    version myself (one `App.jsx` with three mock parcels, a search on the reference, status
    badges and an empty state).
-4. **Improvements with Claude (Anthropic):** I then used Claude to improve the visual design
-   with the brand colours, split the code into components, add the status filter and the
-   progress steps, write the unit tests, and draft this README and the React Native / Flutter note.
+4. **Improvements with Claude (Anthropic):** I used Claude to improve the visual design using the brand colours, organise the code into reusable components, add status filters and parcel progress indicators, and write unit tests. Claude also helped me draft this README and the React Native / Flutter implementation notes, which I reviewed and adapted.
 
 **What I checked myself**
 
