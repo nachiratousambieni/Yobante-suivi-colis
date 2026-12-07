@@ -1,0 +1,457 @@
+/* ---------- Mise en page générale ---------- */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- En-tête ---------- */
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1;
+}
+
+.brand-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.header-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown);
+  background: #F5ECEC;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* ---------- Bandeau principal avec la recherche ---------- */
+.hero {
+  background: var(--teal);
+  color: var(--white);
+  padding: 48px 0 72px;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+}
+
+.hero-text {
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.search {
+  max-width: 640px;
+  margin: 28px auto 0;
+  text-align: left;
+}
+
+.search-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.search-field {
+  position: relative;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 16px 48px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 16px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.search-field input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* On masque la croix native du navigateur : on a notre propre bouton */
+.search-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+
+.search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--text-muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.search-clear:hover {
+  background: var(--border);
+}
+
+/* ---------- Résultats ---------- */
+.results {
+  /* La zone remonte un peu sur le bandeau bleu pour un effet de carte */
+  margin-top: -36px;
+  padding-bottom: 48px;
+}
+
+.toolbar {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.results-header {
+  padding: 20px 24px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.results-header h2 {
+  font-size: 20px;
+  color: var(--text);
+}
+
+.results-count {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ---------- Filtres par statut ---------- */
+.filters {
+  padding: 8px 24px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 14px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.filter-btn:hover {
+  border-color: var(--teal);
+}
+
+.filter-btn.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+.filter-count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.filter-btn.is-active .filter-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--white);
+}
+
+/* ---------- Cartes des colis ---------- */
+.parcel-grid {
+  display: grid;
+  /* Autant de colonnes que possible, chacune d'au moins 300px :
+     3 colonnes sur ordinateur, 1 sur téléphone, sans media query */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.parcel-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--teal);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.parcel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(31, 42, 48, 0.12);
+}
+
+.parcel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.parcel-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.parcel-ref {
+  font-size: 18px;
+  color: var(--teal-dark);
+  margin-top: 2px;
+}
+
+/* Badges de statut */
+.status {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-livre {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+}
+
+.status-transit {
+  background: #FBF1DC;
+  color: var(--gold-text);
+}
+
+.status-preparation {
+  background: #F5ECEC;
+  color: var(--brown);
+}
+
+/* Trajet : ville de départ ---- ville d'arrivée */
+.parcel-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+  font-weight: 600;
+}
+
+.route-line {
+  flex: 1;
+  border-top: 2px dashed var(--border);
+}
+
+/* Frise des étapes */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+}
+
+.step {
+  flex: 1;
+  position: relative;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Trait qui relie chaque point au précédent */
+.step + .step::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+}
+
+.step.is-done::before {
+  background: var(--teal);
+}
+
+.step-dot {
+  position: relative; /* passe au-dessus du trait */
+  z-index: 1;
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--border);
+}
+
+.step.is-done .step-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+/* L'étape actuelle est mise en avant avec un halo jaune */
+.step[aria-current='step'] .step-dot {
+  box-shadow: 0 0 0 4px rgba(228, 180, 85, 0.45);
+}
+
+.step[aria-current='step'] .step-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Détails : client et date */
+.parcel-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.parcel-details dt {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.parcel-details dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+/* ---------- État vide ---------- */
+.empty-state {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  color: var(--brown);
+  font-size: 20px;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  margin: 8px 0 20px;
+}
+
+.btn-primary {
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  background: var(--teal);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--teal-dark);
+}
+
+/* ---------- Pied de page ---------- */
+.footer {
+  background: var(--teal-dark);
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  font-size: 13px;
+  padding: 18px 20px;
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 600px) {
+  .hero {
+    padding: 32px 0 64px;
+  }
+
+  .header-badge {
+    display: none;
+  }
+
+  .results-header,
+  .filters {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .parcel-grid {
+    grid-template-columns: 1fr;
+  }
+}

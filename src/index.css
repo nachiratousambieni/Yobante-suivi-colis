@@ -1,0 +1,51 @@
+/* Couleurs du logo YES, réutilisées partout via var(--nom) */
+:root {
+  --teal: #3E8794;
+  --teal-dark: #2F6B76;
+  --teal-light: #E8F2F4;
+  --gold: #E4B455;
+  --gold-text: #946A14; /* jaune plus foncé, lisible sur fond blanc */
+  --brown: #7C4949;
+
+  --text: #1F2A30;
+  --text-muted: #5B6770;
+  --border: #E2E8EB;
+  --background: #F4F6F7;
+  --white: #FFFFFF;
+
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(31, 42, 48, 0.08);
+
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Contour visible au clavier (accessibilité) */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
